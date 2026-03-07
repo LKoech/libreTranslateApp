@@ -40,6 +40,39 @@ Open your browser to `http://localhost:8501`.
 - The translation appears in the right box
 - Click **⇄** to swap between English → Japanese and Japanese → English
 
+## Testing
+
+Install pytest:
+
+```bash
+pip install pytest
+```
+
+Run all tests:
+
+```bash
+pytest test_app.py -v
+```
+
+### What's tested
+
+**Unit Tests**
+- Translation returns a non-empty string
+- Known English word translates to expected Japanese
+- Language swap logic flips direction correctly
+- Empty input does not call the API
+
+**Integration Tests**
+- App connects to the local LibreTranslate instance on `localhost:5001`
+- Known words translate correctly in both directions (en→ja and ja→en)
+- Auto-skipped if Docker is not running
+
+**UI Tests**
+- Default direction is English → Japanese
+- Language labels update correctly after swap
+- Empty input shows a warning
+- Translate button updates the output with the correct translation
+
 ## Notes
 
 - The first Docker startup is slow as it downloads the language models
